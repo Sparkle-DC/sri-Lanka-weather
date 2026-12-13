@@ -17,9 +17,9 @@
     "crons": ["5 */3 * * *", "35 * * * *"]
   },
 
-  // Create with: npx wrangler kv namespace create WEATHER_KV  — then paste the id here.
+  // Production namespace "sri-lanka-weather-WEATHER_KV". To use your own: npx wrangler kv namespace create WEATHER_KV
   "kv_namespaces": [
-    { "binding": "WEATHER_KV", "id": "REPLACE_WITH_YOUR_KV_NAMESPACE_ID" }
+    { "binding": "WEATHER_KV", "id": "e6b0a40476a64a7ab4c7a0a4439018b4" }
   ],
 
   "vars": {
