@@ -1,0 +1,80 @@
+:root {
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --ink: #1d2433;
+  --ink-2: #5a6375;
+  --line: #e3e6ec;
+  --accent: #1f6fb2;      /* temperature line */
+  --rain: #3b8fd9;        /* rain bars */
+  --warn-bg: #fff4d6;
+  --warn-ink: #6b4b00;
+  font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans Sinhala", "Noto Sans Tamil", sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12151b; --surface: #1b2029; --ink: #e8ebf1; --ink-2: #a2abbb; --line: #2c3340;
+    --accent: #6fb1ea; --rain: #4f9be0; --warn-bg: #3a2f10; --warn-ink: #ffdf8a;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+a { color: var(--accent); }
+.muted { color: var(--ink-2); font-size: .9rem; }
+
+.site-header { display: flex; align-items: center; justify-content: space-between; padding: .75rem 1rem; background: var(--surface); border-bottom: 1px solid var(--line); }
+.brand { font-weight: 700; font-size: 1.15rem; color: var(--ink); text-decoration: none; }
+.lang button { background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 6px; padding: .25rem .6rem; margin-left: .25rem; cursor: pointer; }
+.lang button[aria-pressed="true"] { border-color: var(--accent); }
+.lang button:disabled { opacity: .5; cursor: not-allowed; }
+
+.banner { background: var(--warn-bg); color: var(--warn-ink); padding: .6rem 1rem; font-weight: 600; }
+.banner::before { content: "⚠ "; }
+
+.layout { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 420px; min-height: 0; }
+.map-wrap { position: relative; min-height: 60vh; }
+#map { position: absolute; inset: 0; }
+.panel { background: var(--surface); border-left: 1px solid var(--line); padding: 1rem; overflow-y: auto; max-height: calc(100vh - 110px); }
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  .map-wrap { min-height: 55vh; }
+  .panel { border-left: 0; border-top: 1px solid var(--line); max-height: none; }
+}
+
+/* Map markers */
+.temp-marker { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 1px 6px; font-size: 12px; font-weight: 600; white-space: nowrap; box-shadow: 0 1px 3px rgba(0,0,0,.2); text-align: center; }
+.temp-marker.tourist { border-style: dashed; }
+.temp-marker.selected { border-color: var(--accent); outline: 2px solid var(--accent); }
+
+/* Location list */
+.list { list-style: none; padding: 0; margin: 0; }
+.list li a { display: flex; justify-content: space-between; padding: .45rem .25rem; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+.list li a:hover { background: var(--bg); }
+.list h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-2); margin: 1rem 0 .25rem; }
+
+/* City view */
+.city h2 { margin: .25rem 0; }
+.now { display: flex; align-items: center; gap: 1rem; margin: .5rem 0 1rem; }
+.now .big { font-size: 2.6rem; font-weight: 700; }
+.now dl { display: grid; grid-template-columns: auto auto; gap: .1rem .75rem; margin: 0; font-size: .9rem; }
+.now dt { color: var(--ink-2); }
+.now dd { margin: 0; }
+.chart { position: relative; margin-bottom: 1rem; }
+.chart h3, .city h3 { font-size: .95rem; margin: 1rem 0 .25rem; }
+.chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+.chart .grid line { stroke: var(--line); stroke-width: 1; }
+.chart .axis text { fill: var(--ink-2); font-size: 10px; }
+.chart .line { fill: none; stroke: var(--accent); stroke-width: 2; }
+.chart .bar { fill: var(--rain); }
+.chart .cross { stroke: var(--ink-2); stroke-width: 1; }
+.chart .dot { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+.tooltip { position: absolute; pointer-events: none; background: var(--ink); color: var(--surface); font-size: 12px; padding: 4px 6px; border-radius: 4px; white-space: nowrap; transform: translate(-50%, -110%); }
+table.days { width: 100%; border-collapse: collapse; font-size: .9rem; }
+table.days th, table.days td { padding: .35rem .25rem; border-bottom: 1px solid var(--line); text-align: right; }
+table.days th:first-child, table.days td:first-child { text-align: left; }
+.second { background: var(--bg); border-radius: 8px; padding: .6rem .75rem; font-size: .9rem; }
+
+.site-footer { padding: .75rem 1rem; background: var(--surface); border-top: 1px solid var(--line); font-size: .85rem; }
+.site-footer p { margin: .2rem 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
