@@ -47,7 +47,16 @@ curl "http://localhost:8787/cdn-cgi/handler/scheduled?cron=35+*+*+*+*"     # MET
 
 Run the offline tests with `npm test`.
 
-## Deploy to Cloudflare (first time)
+## Deploy automatically from GitHub
+
+`.github/workflows/deploy.yml` deploys on every push to `main` (and from the Actions tab via "Run workflow").
+One-time setup:
+
+1. In Cloudflare, create an API token: [dash.cloudflare.com/profile/api-tokens](https://dash.cloudflare.com/profile/api-tokens) → Create Token → **Edit Cloudflare Workers** template → Create.
+2. In GitHub, add it as a repository secret named `CLOUDFLARE_API_TOKEN`: repo Settings → Secrets and variables → Actions → New repository secret.
+3. Run the workflow (Actions → Deploy to Cloudflare → Run workflow) or merge to `main`.
+
+## Deploy to Cloudflare by hand (first time)
 
 1. Create a free account at [dash.cloudflare.com](https://dash.cloudflare.com/sign-up).
 2. Log in from this folder:

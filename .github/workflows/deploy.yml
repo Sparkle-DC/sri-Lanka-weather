@@ -1,0 +1,33 @@
+name: Deploy to Cloudflare
+
+# Deploys the Worker on every push to main, or by hand from the Actions tab.
+# Needs one repository secret: CLOUDFLARE_API_TOKEN
+# (Cloudflare dashboard > My Profile > API Tokens > "Edit Cloudflare Workers" template).
+# Optional secret CLOUDFLARE_ACCOUNT_ID if the token can see more than one account.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Deploy
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4.173.1"
