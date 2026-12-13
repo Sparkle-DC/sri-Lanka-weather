@@ -6,7 +6,7 @@
 
 const BASE = "https://api.open-meteo.com/v1/forecast";
 
-const HOURLY = ["temperature_2m", "precipitation_probability", "precipitation", "weather_code", "wind_speed_10m", "uv_index"];
+const HOURLY = ["temperature_2m", "apparent_temperature", "relative_humidity_2m", "precipitation_probability", "precipitation", "weather_code", "wind_speed_10m", "uv_index"];
 const DAILY = [
   "weather_code",
   "temperature_2m_max",
@@ -68,6 +68,8 @@ export async function fetchOpenMeteo(locations, fetchImpl = fetch) {
       },
       hourly: {
         temp: d.hourly.temperature_2m,
+        feels: d.hourly.apparent_temperature,
+        humidity: d.hourly.relative_humidity_2m,
         pop: d.hourly.precipitation_probability,
         precip: d.hourly.precipitation,
         code: d.hourly.weather_code,

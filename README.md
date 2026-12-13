@@ -1,11 +1,11 @@
 # Sri Lanka Weather
 
-A weather forecast site for Sri Lanka: all 25 district capitals plus popular travel spots, on a map with hourly and 10-day forecasts.
+A weather forecast site for Sri Lanka: all 25 district capitals plus popular travel spots, with search, hourly and 10-day forecasts.
 It runs entirely on the **Cloudflare Workers free plan**.
 
 - **Data:** [Open-Meteo](https://open-meteo.com/) (primary) and [MET Norway Locationforecast 2.0](https://api.met.no/) (second opinion / commercial-safe fallback). Both CC BY 4.0, credited in the site footer.
 - **Backend:** one Worker. Two cron triggers fetch forecasts and save **one JSON blob per source** in Workers KV.
-- **Frontend:** plain HTML/JS + [Leaflet](https://leafletjs.com/) with OpenStreetMap tiles, served as Worker static assets. No build step.
+- **Frontend:** plain HTML/CSS/JS with no dependencies, served as Worker static assets. No build step.
 
 ## How it works
 
@@ -16,7 +16,7 @@ It runs entirely on the **Cloudflare Workers free plan**.
 | MET Norway fetcher | `src/metno.js` | One request per location (their API), so each hourly run refreshes only the ~12 stalest. Sends the required User-Agent, honours `Expires`/`If-Modified-Since`, never refetches a location within 3 h |
 | Cron + KV | `src/jobs.js` | Writes `forecast:openmeteo` and `forecast:metno` |
 | API + assets | `src/index.js` | `GET /api/forecast`, `GET /api/locations`, `POST /api/admin/refresh`; everything else is served from `public/` |
-| Frontend | `public/` | Map, location list, city view with charts and a 10-day table |
+| Frontend | `public/` | Home map with a few main cities and day tabs, search, places by province, and a page per place |
 
 ### Free-plan budget
 
@@ -110,4 +110,3 @@ Open-Meteo's free API is for non-commercial use only. Set `ENABLE_OPENMETEO` to 
 
 - Weather data by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0)
 - Weather data from [MET Norway](https://api.met.no/) (CC BY 4.0)
-- Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), map library [Leaflet](https://leafletjs.com/) (BSD-2, vendored in `public/vendor/leaflet`)

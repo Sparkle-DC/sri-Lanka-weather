@@ -8,7 +8,7 @@
 //   banner              — optional warning text, set by hand (see README)
 
 import {
-  refreshOpenMeteo, refreshMetNo, openMeteoEnabled,
+  refreshOpenMeteo, refreshOpenMeteoIfStale, refreshMetNo, openMeteoEnabled,
   KEY_OPENMETEO, KEY_METNO, KEY_BANNER, CRON_OPENMETEO, CRON_METNO,
 } from "./jobs.js";
 import { LOCATIONS } from "./locations.js";
@@ -35,6 +35,8 @@ async function handleForecast(request, env, ctx) {
   ]);
   // Stitch the stored strings together without parsing them: saves CPU time.
   const body = `{"openmeteo":${om || "null"},"metno":${met || "null"},"banner":${JSON.stringify(banner || null)}}`;
+  // Never cache an empty answer, or visitors keep seeing "no forecast" after data arrives.
+  if (!om && !met) return json(body, { headers: { "Cache-Control": "no-store" } });
   const res = json(body, { headers: { "Cache-Control": `public, max-age=${API_CACHE_SECONDS}` } });
   ctx.waitUntil(cache.put(request, res.clone()));
   return res;
@@ -68,7 +70,7 @@ export default {
   async scheduled(event, env, ctx) {
     const jobs = [];
     if (event.cron === CRON_OPENMETEO) jobs.push(refreshOpenMeteo(env));
-    if (event.cron === CRON_METNO) jobs.push(refreshMetNo(env));
+    if (event.cron === CRON_METNO) jobs.push(refreshMetNo(env), refreshOpenMeteoIfStale(env));
     if (jobs.length === 0) console.warn(`Unknown cron "${event.cron}"`);
     const results = await Promise.allSettled(jobs);
     for (const r of results) {
