@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sri Lanka Weather</title>
+  <meta name="description" content="Weather forecasts for every district and popular travel spot in Sri Lanka.">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="#/" class="brand">Sri Lanka Weather</a>
+    <!-- Language switch is a stub until Sinhala/Tamil strings are added (see public/i18n.js). -->
+    <nav class="lang" aria-label="Language">
+      <button data-lang="en" aria-pressed="true">English</button>
+      <button data-lang="si" disabled title="Coming soon">සිංහල</button>
+      <button data-lang="ta" disabled title="Coming soon">தமிழ்</button>
+    </nav>
+  </header>
+
+  <!-- Warning banner: filled from the "banner" KV key, hidden when empty. -->
+  <div id="banner" class="banner" role="alert" hidden></div>
+
+  <main class="layout">
+    <section class="map-wrap" aria-label="Map of Sri Lanka">
+      <div id="map"></div>
+    </section>
+    <section id="panel" class="panel" aria-live="polite">
+      <p class="muted">Loading forecasts…</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      Forecast data:
+      <a href="https://open-meteo.com/" rel="noopener">Weather data by Open-Meteo.com</a>
+      (<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>)
+      and
+      <a href="https://api.met.no/" rel="noopener">MET Norway</a>
+      (<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>).
+      Map © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a>.
+    </p>
+    <p class="muted">Forecasts are model output and may differ from official warnings. For official forecasts and warnings see the
+      <a href="https://www.meteo.gov.lk/" rel="noopener">Department of Meteorology, Sri Lanka</a>.</p>
+  </footer>
+
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sri-lanka-weather",
+  "main": "src/index.js",
+  "compatibility_date": "2025-12-01",
+
+  // Frontend: files in ./public are served for free; /api/* goes to the Worker.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+
+  // Cron times are UTC. Keep these strings in sync with CRON_* in src/jobs.js.
+  //  - Open-Meteo: every 3 hours at :05 (one batched request for all locations)
+  //  - MET Norway: every hour at :35 (refreshes the stalest few locations)
+  "triggers": {
+    "crons": ["5 */3 * * *", "35 * * * *"]
+  },
+
+  // Create with: npx wrangler kv namespace create WEATHER_KV  — then paste the id here.
+  "kv_namespaces": [
+    { "binding": "WEATHER_KV", "id": "REPLACE_WITH_YOUR_KV_NAMESPACE_ID" }
+  ],
+
+  "vars": {
+    "APP_NAME": "SriLankaWeather/0.1",
+    // MET Norway requires a real contact address in the User-Agent.
+    // Put yours in .dev.vars (local) and here or in the dashboard (production).
+    // While it is the example.com placeholder, MET Norway fetching is skipped.
+    "CONTACT_EMAIL": "you@example.com",
+    // Open-Meteo's free API is non-commercial only. Set to "false" if the site earns money.
+    "ENABLE_OPENMETEO": "true"
+  },
+
+  "observability": { "enabled": true }
+}
