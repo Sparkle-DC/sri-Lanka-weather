@@ -53,7 +53,7 @@ Run the offline tests with `npm test`.
 One-time setup:
 
 1. In Cloudflare, create an API token: [dash.cloudflare.com/profile/api-tokens](https://dash.cloudflare.com/profile/api-tokens) → Create Token → **Edit Cloudflare Workers** template → Create.
-2. In GitHub, add it as a repository secret named `CLOUDFLARE_API_TOKEN`: repo Settings → Secrets and variables → Actions → New repository secret.
+2. In GitHub, add it as a repository secret named `SLWEATHER`: repo Settings → Secrets and variables → Actions → New repository secret.
 3. Run the workflow (Actions → Deploy to Cloudflare → Run workflow) or merge to `main`.
 
 ## Deploy to Cloudflare by hand (first time)

@@ -1,7 +1,7 @@
 name: Deploy to Cloudflare
 
 # Deploys the Worker on every push to main, or by hand from the Actions tab.
-# Needs one repository secret: CLOUDFLARE_API_TOKEN
+# Needs one repository secret: SLWEATHER (a Cloudflare API token)
 # (Cloudflare dashboard > My Profile > API Tokens > "Edit Cloudflare Workers" template).
 # Optional secret CLOUDFLARE_ACCOUNT_ID if the token can see more than one account.
 
@@ -28,6 +28,6 @@ jobs:
       - name: Deploy
         uses: cloudflare/wrangler-action@v3
         with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          apiToken: ${{ secrets.SLWEATHER }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           wranglerVersion: "4.173.1"
