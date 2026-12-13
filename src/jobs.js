@@ -23,6 +23,14 @@ export async function refreshOpenMeteo(env, fetchImpl = fetch) {
   return `open-meteo: ${Object.keys(blob.locations).length} locations`;
 }
 
+// Safety net, run hourly: refetch if the 3-hourly run failed or never happened.
+export async function refreshOpenMeteoIfStale(env, fetchImpl = fetch, now = Date.now()) {
+  if (!openMeteoEnabled(env)) return "open-meteo disabled";
+  const prev = await env.WEATHER_KV.get(KEY_OPENMETEO, "json");
+  if (prev && now - Date.parse(prev.updated) < 3.25 * 3600e3) return "open-meteo: fresh";
+  return refreshOpenMeteo(env, fetchImpl);
+}
+
 export async function refreshMetNo(env, fetchImpl = fetch, now = Date.now()) {
   if (!hasValidContact(env)) {
     console.warn("MET Norway skipped: set CONTACT_EMAIL to a real address (their terms require it)");
