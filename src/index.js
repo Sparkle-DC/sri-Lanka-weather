@@ -2,18 +2,18 @@
 //  - scheduled(): cron triggers fetch forecasts and store ONE JSON blob per source in KV
 //  - fetch(): serves /api/* ; everything else is a static asset from ./public
 //
-// KV keys (all writes come from cron, so ~32 writes/day vs the 1,000/day free limit):
-//   forecast:openmeteo  — every location, refreshed every 3 h (1 subrequest)
+// KV keys (~120 writes/day vs the 1,000/day free limit):
+//   forecast:openmeteo  — every location, refreshed every 15 min (1 subrequest)
 //   forecast:metno      — every location, stalest few refreshed hourly
 //   banner              — optional warning text, set by hand (see README)
 
 import {
-  refreshOpenMeteo, refreshOpenMeteoIfStale, refreshMetNo, openMeteoEnabled,
-  KEY_OPENMETEO, KEY_METNO, KEY_BANNER, CRON_OPENMETEO, CRON_METNO,
+  refreshOpenMeteo, refreshMetNo, liveOpenMeteo,
+  KEY_METNO, KEY_BANNER, CRON_OPENMETEO, CRON_METNO,
 } from "./jobs.js";
 import { LOCATIONS } from "./locations.js";
 
-const API_CACHE_SECONDS = 600;
+const API_CACHE_SECONDS = 60;
 
 function json(body, init = {}) {
   return new Response(typeof body === "string" ? body : JSON.stringify(body), {
@@ -29,7 +29,7 @@ async function handleForecast(request, env, ctx) {
   if (cached) return cached;
 
   const [om, met, banner] = await Promise.all([
-    openMeteoEnabled(env) ? env.WEATHER_KV.get(KEY_OPENMETEO) : null,
+    liveOpenMeteo(env, ctx),
     env.WEATHER_KV.get(KEY_METNO),
     env.WEATHER_KV.get(KEY_BANNER),
   ]);
@@ -70,7 +70,7 @@ export default {
   async scheduled(event, env, ctx) {
     const jobs = [];
     if (event.cron === CRON_OPENMETEO) jobs.push(refreshOpenMeteo(env));
-    if (event.cron === CRON_METNO) jobs.push(refreshMetNo(env), refreshOpenMeteoIfStale(env));
+    if (event.cron === CRON_METNO) jobs.push(refreshMetNo(env));
     if (jobs.length === 0) console.warn(`Unknown cron "${event.cron}"`);
     const results = await Promise.allSettled(jobs);
     for (const r of results) {

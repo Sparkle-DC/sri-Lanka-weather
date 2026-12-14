@@ -1,7 +1,7 @@
 :root {
   --bg: #fff; --soft: #f3f6f8; --ink: #17222d; --ink-2: #5b6875; --line: #e2e8ed;
   --accent: #0b6b78; --land: #dcebe5; --rain: #1769b5; --sun: #f2a51f; --cloud: #a9b8c5; --warn: #fff1cc; --warn-ink: #5e4300;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.45;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Sinhala", "Noto Sans Tamil", sans-serif; color: var(--ink); background: var(--bg); line-height: 1.45;
 }
 @media (prefers-color-scheme: dark) {
   :root { --bg: #10171e; --soft: #1a242d; --ink: #eaf0f4; --ink-2: #9fadb9; --line: #2a3742;
@@ -20,7 +20,7 @@ button, input { font: inherit; color: inherit; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .top { padding: 16px 0 12px; }
-.brand { display: inline-block; font-weight: 700; font-size: 1.125rem; color: var(--ink); text-decoration: none; margin-bottom: 12px; }
+.brand { display: inline-block; font-weight: 700; font-size: 1.125rem; color: var(--ink); text-decoration: none; }
 .find { display: flex; gap: 8px; }
 #search { position: relative; flex: 1; min-width: 0; }
 #q { width: 100%; height: 46px; padding: 0 16px; border: 1px solid transparent; border-radius: 12px; background: var(--soft); font-size: 1rem; appearance: none; }
@@ -86,4 +86,34 @@ footer { margin-top: 40px; padding: 16px 0 32px; border-top: 1px solid var(--lin
 /* Kandy and Colombo are close together: move their labels apart. */
 .pin[href="#/kandy"] .label { margin-top: -10px; }
 .pin[href="#/colombo"] .label { margin-top: 12px; }
+.pin[href="#/batticaloa"] .label { margin-top: -18px; }
 @media (max-width: 374px) { .label .icon { width: 22px; height: 22px; } .name { font-size: .6875rem; } .label .temps { font-size: .8125rem; } .label { gap: 2px; padding: 2px; } }
+
+/* News bar */
+.news { display: flex; align-items: center; height: 40px; margin: 0 -16px; background: var(--accent); color: var(--bg); font-size: .875rem; overflow: hidden; }
+.news > b { flex: none; padding: 0 12px 0 16px; }
+.news-view { flex: 1; min-width: 0; overflow: hidden; }
+.news-track { display: flex; width: max-content; animation: news 60s linear infinite; }
+.news-track > div { display: flex; flex: none; }
+.news-track span { padding-right: 48px; white-space: nowrap; }
+.news.paused .news-track { animation-play-state: paused; }
+.news button { flex: none; width: 44px; height: 40px; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.news button:focus-visible { outline-color: var(--bg); outline-offset: -4px; }
+.news svg { width: 18px; fill: currentColor; } .news .play, .news.paused .pause { display: none; } .news.paused .play { display: block; }
+@keyframes news { to { transform: translateX(-50%); } }
+@media (hover: hover) { .news-view:hover .news-track { animation-play-state: paused; } }
+@media (prefers-reduced-motion: reduce) { .news-track { animation: none; } .news-view { overflow-x: auto; } .news-track > [aria-hidden], .news button { display: none; } }
+@media (min-width: 632px) { .news { margin: 0; border-radius: 0 0 12px 12px; } }
+
+/* Language switch */
+.bar-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.lang { display: flex; flex: none; background: var(--soft); border-radius: 10px; padding: 2px; }
+.lang button { border: 0; background: none; border-radius: 8px; min-width: 42px; height: 36px; padding: 0 6px; font-size: .8125rem; color: var(--ink-2); cursor: pointer; }
+.lang [aria-pressed="true"] { background: var(--bg); color: var(--ink); font-weight: 700; }
+
+/* Sinhala and Tamil words are longer */
+.temps .live { font-size: 1.0625rem; }
+:lang(si) .tabs span, :lang(ta) .tabs span { font-size: .6875rem; }
+:lang(ta) .name { font-size: .6875rem; }
+:lang(si) .summary, :lang(ta) .summary { font-size: 1rem; }
+.facts > div { min-width: 0; } .facts dt { overflow-wrap: anywhere; }
