@@ -12,21 +12,22 @@ It runs entirely on the **Cloudflare Workers free plan**.
 | Piece | File | What it does |
 |---|---|---|
 | Locations | `src/locations.js` | 25 district capitals + 11 tourist spots (lat/lon) |
-| Open-Meteo fetcher | `src/openmeteo.js` | **One request for all locations**, 48 h hourly + 10 days daily, every 3 h |
+| Open-Meteo fetcher | `src/openmeteo.js` | **One request for all locations**, current conditions + 48 h hourly + 10 days daily, every 15 min. If a run is missed, the next visitor triggers the fetch |
 | MET Norway fetcher | `src/metno.js` | One request per location (their API), so each hourly run refreshes only the ~12 stalest. Sends the required User-Agent, honours `Expires`/`If-Modified-Since`, never refetches a location within 3 h |
 | Cron + KV | `src/jobs.js` | Writes `forecast:openmeteo` and `forecast:metno` |
 | API + assets | `src/index.js` | `GET /api/forecast`, `GET /api/locations`, `POST /api/admin/refresh`; everything else is served from `public/` |
-| Frontend | `public/` | Home map with a few main cities and day tabs, search, places by province, and a page per place |
+| Languages | `public/i18n.js` | English, Sinhala and Tamil text and place names |
+| Frontend | `public/` | Scrolling news bar, home map with a few main cities and day tabs, search, places by province, and a page per place |
 
 ### Free-plan budget
 
 | Limit (free) | Usage |
 |---|---|
-| KV writes: 1,000/day | ~32/day (8 Open-Meteo + 24 MET Norway) |
-| KV reads: 100,000/day | 3 per uncached `/api/forecast`; responses are edge-cached for 10 min on a custom domain |
+| KV writes: 1,000/day | ~120/day (96 Open-Meteo + 24 MET Norway) |
+| KV reads: 100,000/day | 3 per uncached `/api/forecast`; responses are edge-cached for 1 min on a custom domain |
 | Subrequests: 50/invocation | 1 (Open-Meteo) or ≤12 (MET Norway) |
 | CPU: 10 ms/invocation | Responses are trimmed to 48 steps; `/api/forecast` stitches stored strings without parsing them |
-| Open-Meteo: <10,000 calls/day, non-commercial | ~300/day (36 locations × 8 runs) |
+| Open-Meteo: <10,000 calls/day, non-commercial | ~7,260/day (a fetch counts as ~76 calls × 96 runs). Adding places or variables raises this |
 
 ## Run it locally
 
@@ -41,7 +42,7 @@ npm run dev                         # http://localhost:8787
 The local KV store starts empty. To fill it, trigger the crons in another terminal:
 
 ```bash
-curl "http://localhost:8787/cdn-cgi/handler/scheduled?cron=5+*/3+*+*+*"    # Open-Meteo
+curl "http://localhost:8787/cdn-cgi/handler/scheduled?cron=*/15+*+*+*+*"    # Open-Meteo
 curl "http://localhost:8787/cdn-cgi/handler/scheduled?cron=35+*+*+*+*"     # MET Norway (12 locations per call)
 ```
 
@@ -77,14 +78,14 @@ One-time setup:
    npm run deploy
    ```
    Wrangler prints your URL, e.g. `https://sri-lanka-weather.<your-subdomain>.workers.dev`.
-7. Fill the forecasts now (or wait up to 3 hours for the first cron run):
+7. Fill the forecasts now (or just open the site: the first visit fetches them):
    ```bash
    curl -X POST -H "Authorization: Bearer <your ADMIN_TOKEN>" https://sri-lanka-weather.<your-subdomain>.workers.dev/api/admin/refresh
    ```
 
 Later deploys are just `npm run deploy`. Cron logs are under Workers → sri-lanka-weather → Logs.
 
-> The 10-minute edge cache on `/api/forecast` only works on a custom domain, not on `*.workers.dev`. On `workers.dev` every page view costs 3 KV reads, which is still fine up to ~30,000 views/day.
+> The 1-minute edge cache on `/api/forecast` only works on a custom domain, not on `*.workers.dev`. On `workers.dev` every page view costs 3 KV reads, which is still fine up to ~30,000 views/day.
 
 ## Warning banner
 
@@ -101,7 +102,6 @@ Open-Meteo's free API is for non-commercial use only. Set `ENABLE_OPENMETEO` to 
 
 ## Not done yet
 
-- Sinhala and Tamil (language buttons are placeholders; add `si`/`ta` names in `src/locations.js`)
 - Monsoon rainfall view, sea conditions for fishermen (Open-Meteo Marine API), UV detail
 - Official Met Dept warnings (needs their permission)
 - Full city pages with their own URLs for SEO (currently `/#/colombo`)

@@ -10,8 +10,21 @@
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+  <section id="news" class="news" hidden>
+    <b id="news-tag"></b>
+    <div class="news-view"><div id="news-track" class="news-track"></div></div>
+    <button id="news-pause" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M7 5h3v14H7zM14 5h3v14h-3z"/><path class="play" d="M8 5v14l11-7z"/></svg></button>
+  </section>
+
   <header class="top">
-    <a href="#/" class="brand">Sri Lanka Weather</a>
+    <div class="bar-top">
+      <a href="#/" class="brand" data-t="site">Sri Lanka Weather</a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+        <button type="button" data-lang="si" lang="si" aria-label="සිංහල">සිං</button>
+        <button type="button" data-lang="ta" lang="ta" aria-label="தமிழ்">தமி</button>
+      </div>
+    </div>
     <div class="find">
       <form id="search" role="search" autocomplete="off">
         <input id="q" type="search" placeholder="Search a city or place" aria-label="Search a city or place" enterkeyhint="search">
@@ -27,11 +40,11 @@
   <!-- Warning banner: filled from the "banner" KV key, hidden when empty. -->
   <div id="banner" class="banner" role="alert" hidden></div>
 
-  <main id="view"><p class="muted">Loading…</p></main>
+  <main id="view"><p class="muted" data-t="loading">Loading…</p></main>
 
   <footer>
-    <p>For official forecasts and warnings, see the <a href="https://www.meteo.gov.lk/" rel="noopener">Department of Meteorology</a>.</p>
-    <p>Data: <a href="https://open-meteo.com/" rel="noopener">Weather data by Open-Meteo.com</a> and <a href="https://api.met.no/" rel="noopener">MET Norway</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>, reformatted.</p>
+    <p><span data-t="official">For official forecasts and warnings:</span> <a href="https://www.meteo.gov.lk/" rel="noopener" data-t="metdept">Department of Meteorology</a></p>
+    <p><span data-t="source">Data:</span> <a href="https://open-meteo.com/" rel="noopener">Weather data by Open-Meteo.com</a>, <a href="https://api.met.no/" rel="noopener">MET Norway</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a> (<span data-t="adapted">reformatted</span>)</p>
   </footer>
   <script type="module" src="/app.js"></script>
 </body>

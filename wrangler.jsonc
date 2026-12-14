@@ -11,10 +11,10 @@
   },
 
   // Cron times are UTC. Keep these strings in sync with CRON_* in src/jobs.js.
-  //  - Open-Meteo: every 3 hours at :05 (one batched request for all locations)
+  //  - Open-Meteo: every 15 minutes (one batched request for all locations)
   //  - MET Norway: every hour at :35 (refreshes the stalest few locations)
   "triggers": {
-    "crons": ["5 */3 * * *", "35 * * * *"]
+    "crons": ["*/15 * * * *", "35 * * * *"]
   },
 
   // Production namespace "sri-lanka-weather-WEATHER_KV". To use your own: npx wrangler kv namespace create WEATHER_KV
